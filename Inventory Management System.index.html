@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>School Tuckshop Inventory System</title>
+
+<style>
+body{
+     font-family:Arial;
+     margin:0;
+     background:#eef2f7;
+}
+
+header{
+       background:#1e3a8a;
+       color:white;
+       text-align:center;
+       padding:20px;
+}
+ nav  {
+       background:#111827;
+       text-align:center;
+       padding:10px;
+}
+
+nav a{
+      color:white;
+      margin:0 15px;
+      text-decoration:none;
+}
+ 
+.container{
+      padding:20px;
+}
+
+.card{
+      background:white;
+      padding:20px;
+      margin:10px 0;
+      border-radius:10px;
+}
+
+input, select{
+      padding:10px;
+      margin:5pc;
+}
+
+button{
+      padding:10px;
+      border:none;
+      cursor:pointer;
+}
+
+.add{background:green;color:white;}
+.sell{background:blue;color:white;}
+.delete{background:red;color:white;}
+
+table{
+      width:100%;
+      border-collapse:collapse;
+}
+
+th,td{
+      border:1px solid #add;
+      padding:10px;
+      text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>School Tuckshop Inventory System</h1>
+<p>Inventory & Sales Management</p>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Inventory</a>
+<a href="#">Sales</a>
+<a href="#">About</a>
+</nav>
+
+<div class="container">
+
+<div class="card">
+<h2>Welcome</h2>
+<p>This system manages tuckshops stock and sales.</p>
+</div>
+
+<div class="card">
+<h2>Inventory</h2>
+
+<input type="text" id="name" placeholder="Item">
+<input type="number" id="qty" placeholder="Qty">
+<input type="number" id="price" placeholder="Price">
+
+<button class="add" onclick="add item()">Add</button>
+
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qty</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="table"></tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+let items = []:
+
+function addItem(){
+    let name= document.getElementByld("name").value;
+    let qty= document.getElementByld("qty").value;
+    let price= document.getElementByld("price").value;
+
+    items.push({name,qty,pice});
+    render();
+}
+
+fuction render(){
+    let table = document.getElementyByld("table");
+    table.innerHTML="";
+  
+    items.forEach(item,i)=>{
+        table.innerHTML += '
+        <tr>
+        <td>${item.name}</td>
+        <td>${item.qty}</td>
+        <td>${item.price}</td>
+        <td><button class= 'delete' onclick='delete item(${i})'>Delete</button></td>
+        </tr>
+        ';
+      });
+}
+
+fuction deleteItem(i){
+   items.splice(i,1);
+   render();
+}
+</script>
+
+</dody>
+</html>
